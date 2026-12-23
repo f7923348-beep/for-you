@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Happiest Birthday Ayesha</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305050a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='20' fill='%23FFE3AA'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="memory-styles.css" />
+  <link rel="stylesheet" href="garden/styles/garden.css" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+    const scrollTopInstant = () => {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+    };
+    scrollTopInstant();
+    window.addEventListener('pageshow', scrollTopInstant);
+    window.addEventListener('beforeunload', scrollTopInstant);
+  </script>
+  <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero-section" aria-label="Happiest Birthday Ayesha">
+      <canvas id="wallpaper" aria-label="Living ASCII Portrait"></canvas>
+      <canvas id="garden-canvas" aria-label="Happiest Birthday Ayesha"></canvas>
+
+      <div class="tg-bar" data-ui="true">
+        <a href="#snowfall" class="scroll-cue" aria-label="Scroll down to snowfall scene">↓ scroll</a>
+        <div class="tg-ctrls">
+          <div class="tg-pal" id="tg-pal" role="group" aria-label="Colours"></div>
+          <button type="button" class="tg-btn" id="tg-replay-btn">Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="snowfall" class="snowfall-section" aria-label="Aurora Cabin Snowfall">
+      <div class="snowfall-header">
+        <h2 class="snowfall-title">Under the Northern Lights</h2>
+        <p class="snowfall-sub">Wishing you a warm, magical year ahead, Ayesha.</p>
+      </div>
+      <div class="snowfall-wrap">
+        <ascii-art id="snowfall-art" piece="aurora-cabin-snowfall" size="5" class="snowfall-art"></ascii-art>
+      </div>
+    </section>
+
+    <section id="galaxy-section" class="galaxy-section" aria-label="Cosmic Galaxy ASCII">
+      <div class="galaxy-header">
+        <h2 class="galaxy-title">Across the Universe</h2>
+        <p class="galaxy-sub">A whole galaxy of wishes for you, Ayesha.</p>
+      </div>
+      <div class="galaxy-wrap">
+        <canvas id="galaxy-canvas" aria-label="Animated ASCII Galaxy"></canvas>
+      </div>
+
+      <div id="memory-portal" class="memory-portal" data-state="GALAXY_IDLE">
+        <div class="mp-backdrop" aria-hidden="true"></div>
+        <canvas id="mp-decoder-canvas" aria-hidden="true"></canvas>
+
+        <div class="mp-cta-wrap">
+          <button type="button" id="mp-start-btn" class="mp-btn">✧ View Memory ✧</button>
+          <p class="mp-cta-sub">Somewhere in this universe, your memories are waiting.</p>
+        </div>
+
+        <div class="mp-stage" aria-hidden="true">
+          <button type="button" id="mp-close-btn" class="mp-close-btn" aria-label="Return to galaxy">✕ Galaxy</button>
+
+          <div class="mp-frame">
+            <img id="mp-image" alt="" hidden />
+            <video id="mp-video" playsinline controls hidden></video>
+            <button type="button" id="mp-video-play-fallback" class="mp-video-play-fallback" hidden>▶ Play Final Memory</button>
+            <div id="mp-fallback" class="mp-fallback" hidden>
+              <div class="mp-fallback-star" aria-hidden="true">✧ ✦ ✧</div>
+              <p id="mp-fallback-title" class="mp-fallback-title">Memory</p>
+              <p id="mp-fallback-sub" class="mp-fallback-sub"></p>
+            </div>
+          </div>
+
+          <div class="mp-meta">
+            <h3 id="mp-label" class="mp-label"></h3>
+            <p id="mp-caption" class="mp-caption"></p>
+
+            <div class="mp-controls">
+              <button type="button" id="mp-next-btn" class="mp-next-btn">View Another Memory →</button>
+              <div id="mp-countdown" class="mp-countdown" aria-label="Returning to galaxy countdown">
+                <div class="mp-countdown-track"><div id="mp-countdown-fill" class="mp-countdown-fill"></div></div>
+                <span id="mp-countdown-text" class="mp-countdown-text">5s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mp-sr-status" class="mp-sr-only" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="A quiet garden of glowing golden flowers">
+      <div class="scene-wrap" id="sceneWrap" aria-hidden="true">
+        <canvas class="scene" id="sceneCanvas"></canvas>
+      </div>
+      <div class="warmth" aria-hidden="true"></div>
+      <canvas id="sparkles" aria-hidden="true"></canvas>
+      <div id="gg-root" class="gg-root" aria-label="A Garden of Little Reminders"></div>
+    </section>
+  </main>
+
+  <audio id="bday-music" src="assets/B'Day.mp3" loop preload="none" aria-hidden="true"></audio>
+  <script src="portrait-data.js"></script>
+  <script src="wallpaper.js"></script>
+  <script src="type-garden.js"></script>
+  <script src="galaxy.js"></script>
+  <script src="memory-vault.js"></script>
+  <script src="memory-data.js"></script>
+  <script src="memory-decoder.js"></script>
+  <script src="memory-controller.js"></script>
+  <script src="golden-bloom.js"></script>
+  <script src="garden/data/quran-sources.js"></script>
+  <script src="garden/data/garden-content.js"></script>
+  <script src="garden/components/garden-experience.js"></script>
+  <script src="audio-controller.js"></script>
+  <script>
+    (() => {
+      const garden = window.TYPE_GARDEN;
+      const pals = window.TYPE_GARDEN_PALETTES || [];
+      const palEl = document.getElementById('tg-pal');
+      const replayBtn = document.getElementById('tg-replay-btn');
+      const snowArt = document.getElementById('snowfall-art');
+
+      // Scale aurora-cabin-snowfall proportionally to fit mobile & laptop screens cleanly
+      const snowWrap = snowArt ? snowArt.parentElement : null;
+      function fitSnowfall() {
+        if (!snowArt || !snowWrap) return;
+        snowArt.style.transform = 'none';
+        const natW = snowArt.offsetWidth;
+        const natH = snowArt.offsetHeight;
+        if (natW < 20 || natH < 20) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const availW = vw < 600 ? vw - 20 : Math.min(1160, vw * 0.88);
+        const availH = vh * (vw < 600 ? 0.65 : 0.75);
+        const scale = Math.min(availW / natW, availH / natH);
+        snowArt.style.transform = `scale(${scale.toFixed(4)})`;
+        snowWrap.style.height = Math.round(natH * scale) + 'px';
+      }
+      if (snowArt) {
+        snowArt.setAttribute('size', window.innerWidth < 600 ? '5' : '8');
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(fitSnowfall).observe(snowArt);
+        }
+        window.addEventListener('resize', fitSnowfall);
+        setTimeout(fitSnowfall, 300);
+        setTimeout(fitSnowfall, 1200);
+      }
+
+      function renderSwatches() {
+        palEl.innerHTML = '';
+        pals.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tg-sw' + (garden.paletteIdx === idx ? ' active' : '');
+          btn.title = p[0];
+          btn.setAttribute('aria-label', p[0]);
+          btn.style.background = p[1];
+          const dot = document.createElement('span');
+          dot.className = 'tg-dot';
+          dot.style.background = p[2];
+          btn.appendChild(dot);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            garden.paletteIdx = idx;
+            renderSwatches();
+          });
+          palEl.appendChild(btn);
+        });
+      }
+      renderSwatches();
+
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        garden.seed = Math.floor(Math.random() * 1e6);
+        garden.startAutoType('Happiest Birthday Ayesha');
+        if (window.__WALLPAPER__ && window.__WALLPAPER__.clearElapsed) {
+          window.__WALLPAPER__.clearElapsed();
+        }
+        if (window.__GALAXY__ && window.__GALAXY__.replay) {
+          window.__GALAXY__.replay();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

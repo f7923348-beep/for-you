@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1024" />
+  <title>Waiting for Your Day, Ayesha</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1024'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='20' fill='%23FFD54F'%3E%F0%9F%8C%BB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/gate/gate.css" />
+</head>
+<body>
+  <audio id="gate-music" src="/assets/B'Day.mp3" loop preload="auto" aria-hidden="true"></audio>
+  <button type="button" id="gate-music-toggle" class="gate-audio-btn" aria-label="Play birthday music" aria-pressed="false">♪ Tap to hear the music.</button>
+  <canvas id="sunflower-canvas" aria-hidden="true"></canvas>
+  <div class="moon-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="gate-main">
+    <!-- Countdown & Authentication View -->
+    <section id="countdown-view" class="gate-view is-active" aria-label="Birthday countdown">
+      <p class="gate-eyebrow">This page is private only for you, Ayesha</p>
+      <h1 class="gate-title">Some beautiful moments are worth waiting for.</h1>
+
+      <div class="countdown" role="timer" aria-live="off" aria-label="Time remaining until January 17">
+        <div class="cd-unit">
+          <span id="cd-days" class="cd-num">--</span>
+          <span class="cd-label">DAYS</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="cd-hours" class="cd-num">--</span>
+          <span class="cd-label">HOURS</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="cd-minutes" class="cd-num">--</span>
+          <span class="cd-label">MINUTES</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">:</span>
+        <div class="cd-unit">
+          <span id="cd-seconds" class="cd-num">--</span>
+          <span class="cd-label">SECONDS</span>
+        </div>
+      </div>
+
+      <p class="gate-note">Until your special day blooms.</p>
+
+      <!-- Dual-mode Server-Verified Access Form -->
+      <div class="auth-block" aria-label="Access verification">
+        <div class="mode-switch" role="tablist" aria-label="Entry mode">
+          <button type="button" role="tab" id="tab-normal" class="mode-tab is-active" aria-selected="true" data-mode="normal">
+            Normal Entry
+          </button>
+          <button type="button" role="tab" id="tab-override" class="mode-tab" aria-selected="false" data-mode="override">
+            Break Down Clock
+          </button>
+        </div>
+
+        <form id="auth-form" class="auth-form" autocomplete="off" novalidate>
+          <label for="gate-password" id="password-label" class="sr-only">Enter normal entry passphrase</label>
+          <div class="input-row">
+            <input
+              id="gate-password"
+              name="password"
+              type="password"
+              class="gate-input"
+              placeholder="Enter passphrase"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              required
+            />
+            <button type="button" id="toggle-pw" class="pw-toggle" aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <button type="submit" id="auth-submit" class="gate-btn">
+            Enter
+          </button>
+        </form>
+
+        <p id="auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Birthday Welcome / Early-Access Transition View -->
+    <section id="welcome-view" class="gate-view" aria-label="Birthday welcome" hidden>
+      <p id="welcome-badge" class="gate-eyebrow" hidden>Early Access · Temporary Session</p>
+      <h1 id="welcome-title" class="gate-title welcome-title">It’s Your Day, Ayesha!</h1>
+      <p id="welcome-sub" class="gate-subtitle">Today, the universe is celebrating you.</p>
+      <a id="enter-universe-btn" href="/universe" class="gate-btn gate-btn-hero">
+        Enter Your Birthday Universe
+      </a>
+      <button type="button" id="welcome-back-btn" class="link-subtle" hidden>
+        Return to Countdown Gate
+      </button>
+    </section>
+  </main>
+
+  <script src="/gate/sunflower-scene.js"></script>
+  <script src="/gate/gate-audio.js"></script>
+  <script src="/gate/gate.js"></script>
+</body>
+</html>

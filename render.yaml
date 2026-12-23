@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ayesha-birthday-universe
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NORMAL_ENTRY_PASSWORD
+        sync: false
+      - key: NORMAL_ENTRY_PASSWORD_ALT
+        sync: false
+      - key: CLOCK_OVERRIDE_PASSWORD
+        sync: false
+      - key: CLOCK_OVERRIDE_PASSWORD_ALT
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
